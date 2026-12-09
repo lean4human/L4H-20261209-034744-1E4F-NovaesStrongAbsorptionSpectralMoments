@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-034744-1E4F-NovaesStrongAbsorptionSpectralMoments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$ be the absorbing time-delay matrix in dwell-time units, where $S$ is the scattering matrix at the energy with absorption. Define $P_n(\\gamma)=M^{-1}\\mathbb E_\\gamma[\\operatorname{Tr}(Q(\\gamma)^n)]$ in the finite-channel random-matrix model specified below. Prove the expansion in Eq. (54) for every fixed positive channel count $M$ and every fixed positive integer $n$ as $\\gamma\\to+\\infty$.\n\n$$\nP_n(\\gamma)=\n\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}+\\frac{n^2}{\\gamma^{n+2}}\n-\\frac{(n+1)\\bigl[n(5n-2)M^2+n(n+2)\\bigr]}{6M^2\\gamma^{n+3}}\n+O(\\gamma^{-n-4}).\n$$\n\nThe constant and threshold in the remainder may depend on $M$ and $n$.",
+          "title": "Novaes’s conjecture on strong-absorption spectral moments of the time-delay matrix",
+          "value": "The expansion identifies the first four inverse-absorption terms of each normalized spectral moment at fixed channel count, including the channel dependence of the fourth coefficient."
+        },
+        "zh": {
+          "statement": "以驻留时间为单位，设 $Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$ 为有吸收时的时延矩阵，其中 $S$ 是在含吸收的能量处取值的散射矩阵。在下述有限通道随机矩阵模型中定义 $P_n(\\gamma)=M^{-1}\\mathbb E_\\gamma[\\operatorname{Tr}(Q(\\gamma)^n)]$。证明对每个固定的正整数通道数 $M$ 和每个固定的正整数 $n$，当 $\\gamma\\to+\\infty$ 时成立式 (54) 的展开。\n\n$$\nP_n(\\gamma)=\n\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}+\\frac{n^2}{\\gamma^{n+2}}\n-\\frac{(n+1)\\bigl[n(5n-2)M^2+n(n+2)\\bigr]}{6M^2\\gamma^{n+3}}\n+O(\\gamma^{-n-4}).\n$$\n\n余项界的常数和起始阈值可以依赖于 $M$ 和 $n$。",
+          "title": "Novaes 关于强吸收下时延矩阵谱矩的猜想",
+          "value": "该展开确定固定通道数时各归一化谱矩关于逆吸收强度的前四项，包括第四项系数对通道数的依赖。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel Novaes"
+        ],
+        "locator": "arXiv:2305.18235v1, §5, Eq. (54), printed and PDF p. 7.",
+        "path": "README.md",
+        "prior_credit": "Marcel Novaes gives the second spectral moment in Eq. (52) and conjectures the general expansion in Eq. (54). Grabsch supplies the finite-channel eigenvalue law used here. The first component of TrureTuring’s StrongAbsorptionMoments.result proves every displayed coefficient and the remainder bound for the specified law, for all positive integers M and n.",
+        "revision": "aa63870b1e041c1818371dbe35c0d9344226401f",
+        "sha256": "ceed97d6801f8b0a3d2f73be785f232e4f2a3b94e585fe9031172c69891d93a5"
+      },
+      "state": "preparing",
+      "target_digest": "22b3e64c7bc2439506260677fdb9aae3d6a04527c550121935623f97f2b0fcc8"
+    }
+  }
 }
