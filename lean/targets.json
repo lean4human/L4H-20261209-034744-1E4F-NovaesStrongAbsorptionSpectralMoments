@@ -24,6 +24,30 @@
           "value": "该展开确定固定通道数时各归一化谱矩关于逆吸收强度的前四项，包括第四项系数对通道数的依赖。"
         }
       },
+      "review": {
+        "boundary_cases": "The result covers M=1 and n=1. The rate starts at γ₀>0. Lebesgue-null support endpoints from Grabsch may be included in the density.",
+        "correspondence": {
+          "conclusion": "Four terms at powers γ⁻ⁿ through γ⁻ⁿ⁻³ and an eventual absolute error bounded by C/γ^(n+4).",
+          "correspondence": "The fixed manuscript, publication input and formal target agree on the support and density, spectral observable, quantifiers, coefficients and remainder.",
+          "definitions": "The absorbing time-delay matrix and γ are given by Novaes Eqs. (2)–(3). Grabsch Eqs. (3)–(4) give the inverse-rate law, which is normalized in shifted coordinates. Taking the trace of the matrix power gives the sum of powers of the proper delay times.",
+          "hypotheses": "The channel count and moment order are fixed positive integers. The model has ideal coupling, uniform absorption and β=2, with time in dwell-time units.",
+          "reviewer": "site-review-OdODZqwkh1pBLQYH-CqqWPE141tsJjW6i1sIGKXEqjA",
+          "scope": "This is Eq. (54) in the stated finite-channel random-matrix law. Equations (55) and (58) concern other observables and have separate entries.",
+          "source_statement": "Marcel Novaes, arXiv:2305.18235v1, §5, printed and PDF p. 7, Eq. (54), asks for the normalized spectral moment expansion for every positive integer order."
+        },
+        "dependencies": "Novaes arXiv v1 supplies Eq. (54) and the source units. Grabsch arXiv v2 supplies the law for the expectation. The frozen Lean target imports only Mathlib.",
+        "domains": "M and n are positive natural numbers. The rate, its threshold, the bound constant and both coordinate families are real.",
+        "evidence": {
+          "audit_sha256": "24da799c81bb574ce189578f1e86cc0d9e42c0b64b301a063b8fdde6fb4f7da4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6cfbca1be8ede5b2a4e6882af60d02df960bf80817a2e2cbbaa41f954ec6d970"
+        },
+        "nonvacuity": "For every M≥1 and positive rate the unnormalized measure has positive finite mass and the spectral observable is bounded by γ⁻ⁿ on its support.",
+        "preparer": "site-publication-aa63870b1e041c1818371dbe35c0d9344226401f",
+        "reviewer": "site-review-OdODZqwkh1pBLQYH-CqqWPE141tsJjW6i1sIGKXEqjA",
+        "source_sha256": "ceed97d6801f8b0a3d2f73be785f232e4f2a3b94e585fe9031172c69891d93a5",
+        "target_digest": "22b3e64c7bc2439506260677fdb9aae3d6a04527c550121935623f97f2b0fcc8"
+      },
       "source": {
         "authors": [
           "Marcel Novaes"
@@ -34,7 +58,7 @@
         "revision": "aa63870b1e041c1818371dbe35c0d9344226401f",
         "sha256": "ceed97d6801f8b0a3d2f73be785f232e4f2a3b94e585fe9031172c69891d93a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22b3e64c7bc2439506260677fdb9aae3d6a04527c550121935623f97f2b0fcc8"
     }
   }
