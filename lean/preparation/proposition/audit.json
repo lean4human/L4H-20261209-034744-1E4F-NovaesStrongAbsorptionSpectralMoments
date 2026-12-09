@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Using a closed boundary at x_i=0 changes only a Lebesgue-null set. For M=1 both Vandermonde products are empty and equal one.",
+      "clause": "shifted-joint-density",
+      "conclusion": "The weight is exp(−M(Σx_i+Σy_j)) times both squared Vandermondes and the product of γ+x_i−y_j, with zero weight off the support.",
+      "definitions": "At β=2, the auxiliary count in Grabsch Eq. (4) is M. Put x_i=Γ_i−γ and y_j=t_j. The determinant gives all cross factors and diagonalization yields the squared Vandermondes.",
+      "dependencies": "Grabsch arXiv:1909.01002v2 §1.1 Eqs. (3)–(4), pp. 4–5. The translation has unit Jacobian and exp(−M²γ) is absorbed by the normalization.",
+      "hypotheses": "The model has ideal coupling and uniform absorption with broken time-reversal symmetry. The support is x_i≥0 and 0≤y_j≤γ.",
+      "nonvacuity": "For γ>0 the support contains a nonempty open set with distinct x and y coordinates and all cross factors strictly positive.",
+      "quantifiers": "For a fixed positive integer channel count M and positive rate γ the two coordinate families each have M real entries.",
+      "scope_and_credit": "Aurélien Grabsch derives the ideal-coupling inverse-delay law. The frozen target adopts that finite-channel law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive threshold in the target excludes γ=0, where this auxiliary support degenerates.",
+      "clause": "probability-normalization",
+      "conclusion": "The resulting measure is a probability measure whose x marginal is the inverse-delay law in shifted coordinates.",
+      "definitions": "Mathlib withDensity applies the nonnegative weight to product Lebesgue volume and the inverse total mass scales the resulting measure.",
+      "dependencies": "Grabsch Eq. (4) gives a proportional density. The identical upstream Foundations.law has a probability-measure theorem for M≥1 and γ>0.",
+      "hypotheses": "Cross factors are nonnegative on the support. The y variables range over a compact box and the x variables have polynomial growth times exponential decay.",
+      "nonvacuity": "A positive density on an open subset gives strictly positive mass and exponential decay gives finite mass.",
+      "quantifiers": "For each M≥1 and γ>0 normalization is by the full joint mass over both coordinate families.",
+      "scope_and_credit": "Grabsch supplies the marginal law and the auxiliary integral yields the joint representation used for expectation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the observable is the Wigner time delay. For M=1 the normalizing factor is one.",
+      "clause": "spectral-observable",
+      "conclusion": "The observable M⁻¹ Σ_i q_i^n is the normalized trace of the matrix power and its integral is the spectral moment.",
+      "definitions": "Grabsch writes Γ=(M Q_H)⁻¹ with Q_H measured in Heisenberg-time units. Dwell-time units give Q_d=M Q_H, so q_i=(γ+x_i)⁻¹.",
+      "dependencies": "Novaes arXiv:2305.18235v1 §§1–2, Eqs. (2)–(3), (16) and the dwell-time convention on p. 4. Grabsch §1.1 gives the inverse-rate convention.",
+      "hypotheses": "Novaes Eqs. (2)–(3) give Q_d and γ, and the paper uses τ_d=1. The reflection products SS† and S†S have the same eigenvalues by singular value decomposition.",
+      "nonvacuity": "On the support each denominator is at least γ>0 and the observable is bounded by γ⁻ⁿ.",
+      "quantifiers": "For each M,n≥1, the sum ranges over all M proper delay times.",
+      "scope_and_credit": "Novaes Eq. (54) concerns the spectral moment. The independently posed Eq. (55) concerns the power of the normalized trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 agrees with the first four terms of Eq. (9), and n=2 reproduces Eq. (52), including its remainder order. M=1 is included.",
+      "clause": "strong-absorption-expansion",
+      "conclusion": "The exponents are −n through −n−3 with coefficients 1, −n, n², and −(n+1)[n(5n−2)M²+n(n+2)]/(6M²). The eventual error is at most C/γ^(n+4).",
+      "definitions": "The absolute difference between the probability expectation and the four displayed terms is the error in the expansion.",
+      "dependencies": "Novaes arXiv:2305.18235v1 §5, printed and PDF p. 7, Eq. (54), with the law from Grabsch Eqs. (3)–(4).",
+      "hypotheses": "The model is the specified ideal-coupling β=2 law, with fixed M and n as γ tends to positive infinity.",
+      "nonvacuity": "The tail γ≥γ₀ is nonempty, the expectation is bounded there, and the inequality implies a nonnegative C since γ₀>0.",
+      "quantifiers": "First quantify all positive integers M and n. For each pair choose C and γ₀>0, and quantify every real γ≥γ₀.",
+      "scope_and_credit": "Marcel Novaes posed Eq. (54) as a conjecture in 2023. TrureTuring StrongAbsorptionMoments.result.1 supplies the proof for this law.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6cfbca1be8ede5b2a4e6882af60d02df960bf80817a2e2cbbaa41f954ec6d970",
+  "repository": "lean4human/L4H-20261209-034744-1E4F-NovaesStrongAbsorptionSpectralMoments",
+  "reviewer_operation": "site-review-OdODZqwkh1pBLQYH-CqqWPE141tsJjW6i1sIGKXEqjA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conjecture sentence on Novaes v1 p. 7 and its shared positive-order quantifier give Eq. (54) in full. Sections 1–2 fix the absorption parameter, trace convention and dwell-time units. Grabsch v2 §1.1 gives the eigenvalue distribution at finite channel count. At β=2, translating Γ by γ gives the frozen joint density and reciprocating Γ gives the proper delays in the stated units. The bilingual registration and frozen Lean agree on all four terms and the fixed-(M,n) remainder. The correspondence uses the random-matrix ensemble for the expectation as stated in the registration.",
+  "source_digest": "ceed97d6801f8b0a3d2f73be785f232e4f2a3b94e585fe9031172c69891d93a5",
+  "target_id": "proposition"
+}

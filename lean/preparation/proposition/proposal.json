@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the chaotic-cavity random-matrix model with ideal coupling, uniform absorption and broken time-reversal symmetry ($\\beta=2$). The ratio $\\gamma=\\tau_d/\\tau_a$ is positive, where $\\tau_d$ is the classical dwell time and $\\tau_a$ is the absorption time. Use the joint law in Grabsch’s equations (3)–(4), expressed in dwell-time units with shifted inverse delay rates $x_i$ and integration variables $y_j$. Its density on $x_i\\ge 0$ and $0\\le y_j\\le\\gamma$ is proportional to the following weight.\n\n$$\ne^{-M(\\sum_i x_i+\\sum_j y_j)}\\,\\Delta(x)^2\\Delta(y)^2\n\\prod_{i,j=1}^{M}(\\gamma+x_i-y_j).\n$$",
+      "id": "shifted-joint-density",
+      "lean_fragment": "noncomputable def novaesSpectralWeight (M : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ :=\n  if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ γ) then\n    Real.exp (-(M : ℝ) * (∑ i, p.1 i + ∑ j, p.2 j)) *\n      (∏ i, ∏ j, if i < j then (p.1 i - p.1 j) ^ 2 * (p.2 i - p.2 j) ^ 2 else 1) *\n      ∏ i, ∏ j, (γ + p.1 i - p.2 j)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its density on $x_i\\ge 0$ and $0\\le y_j\\le\\gamma$ is proportional to the following weight.\n\n$$\ne^{-M(\\sum_i x_i+\\sum_j y_j)}\\,\\Delta(x)^2\\Delta(y)^2\n\\prod_{i,j=1}^{M}(\\gamma+x_i-y_j).\n$$",
+      "id": "probability-normalization",
+      "lean_fragment": "noncomputable def novaesSpectralLaw (M : ℕ) (γ : ℝ) :\n    Measure ((Fin M → ℝ) × (Fin M → ℝ)) :=\n  let μ := volume.withDensity (fun p => ENNReal.ofReal (novaesSpectralWeight M γ p))\n  (μ Set.univ)⁻¹ • μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing the proper delay times as $q_i=(\\gamma+x_i)^{-1}$, the observable inside the expectation is $M^{-1}\\sum_i q_i^n$.",
+      "id": "spectral-observable",
+      "lean_fragment": "noncomputable def novaesNormalizedTracePower (M n : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ :=\n  (M : ℝ)⁻¹ * ∑ i, (1 / (γ + p.1 i)) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$ be the absorbing time-delay matrix in dwell-time units, where $S$ is the scattering matrix at the energy with absorption. Define $P_n(\\gamma)=M^{-1}\\mathbb E_\\gamma[\\operatorname{Tr}(Q(\\gamma)^n)]$ in the finite-channel random-matrix model specified below. Prove the expansion in Eq. (54) for every fixed positive channel count $M$ and every fixed positive integer $n$ as $\\gamma\\to+\\infty$.\n\n$$\nP_n(\\gamma)=\n\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}+\\frac{n^2}{\\gamma^{n+2}}\n-\\frac{(n+1)\\bigl[n(5n-2)M^2+n(n+2)\\bigr]}{6M^2\\gamma^{n+3}}\n+O(\\gamma^{-n-4}).\n$$\n\nThe constant and threshold in the remainder may depend on $M$ and $n$.",
+      "id": "strong-absorption-expansion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 1 ≤ M → ∀ n : ℕ, 1 ≤ n →\n    ∃ C γ₀ : ℝ, 0 < γ₀ ∧ ∀ γ : ℝ, γ₀ ≤ γ →\n      |(∫ p, novaesNormalizedTracePower M n γ p ∂(novaesSpectralLaw M γ)) -\n        (1 / γ ^ n - n / γ ^ (n + 1) + (n : ℝ) ^ 2 / γ ^ (n + 2) -\n          (n + 1) * (n * (5 * n - 2) * (M : ℝ) ^ 2 + n * (n + 2)) /\n            (6 * (M : ℝ) ^ 2 * γ ^ (n + 3)))| ≤ C / γ ^ (n + 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa63870b1e041c1818371dbe35c0d9344226401f",
+  "reading": {
+    "en": {
+      "contribution": "The target states the four coefficients in Eq. (54) and the absolute remainder bound for every positive channel count and moment order in the finite-channel unitary model.",
+      "credit": "Marcel Novaes conjectured Eq. (54) in arXiv:2305.18235v1 in 2023 and gave its second-moment case in Eq. (52). Aurélien Grabsch derived the finite-channel inverse-delay distribution. TrureTuring proved the full expansion for this law.",
+      "motivation": "The strong-absorption expansion describes how each spectral moment of the absorbing time-delay matrix varies with the inverse absorption rate at fixed channel count.",
+      "statement": "Let $Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$ be the absorbing time-delay matrix in dwell-time units, where $S$ is the scattering matrix at the energy with absorption. Define $P_n(\\gamma)=M^{-1}\\mathbb E_\\gamma[\\operatorname{Tr}(Q(\\gamma)^n)]$ in the finite-channel random-matrix model specified below. Prove the expansion in Eq. (54) for every fixed positive channel count $M$ and every fixed positive integer $n$ as $\\gamma\\to+\\infty$.\n\n$$\nP_n(\\gamma)=\n\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}+\\frac{n^2}{\\gamma^{n+2}}\n-\\frac{(n+1)\\bigl[n(5n-2)M^2+n(n+2)\\bigr]}{6M^2\\gamma^{n+3}}\n+O(\\gamma^{-n-4}).\n$$\n\nThe constant and threshold in the remainder may depend on $M$ and $n$.",
+      "title": "Novaes’s conjecture on strong-absorption spectral moments of the time-delay matrix"
+    },
+    "zh": {
+      "contribution": "Lean 目标对有限通道幺正模型中的每个正整数通道数和矩阶数陈述式 (54) 的四项系数与绝对余项界。",
+      "credit": "Marcel Novaes 在 2023 年的 arXiv:2305.18235v1 中提出式 (54) 的猜想，并在式 (52) 给出二阶谱矩的情形。Aurélien Grabsch 导出有限通道逆时延分布。TrureTuring 证明了该分布下的完整展开。",
+      "motivation": "强吸收展开描述通道数固定时，吸收时延矩阵的各阶谱矩如何随吸收强度的倒数变化。",
+      "statement": "以驻留时间为单位，设 $Q(\\gamma)=(I_M-SS^\\dagger)/\\gamma$ 为有吸收时的时延矩阵，其中 $S$ 是在含吸收的能量处取值的散射矩阵。在下述有限通道随机矩阵模型中定义 $P_n(\\gamma)=M^{-1}\\mathbb E_\\gamma[\\operatorname{Tr}(Q(\\gamma)^n)]$。证明对每个固定的正整数通道数 $M$ 和每个固定的正整数 $n$，当 $\\gamma\\to+\\infty$ 时成立式 (54) 的展开。\n\n$$\nP_n(\\gamma)=\n\\frac{1}{\\gamma^n}-\\frac{n}{\\gamma^{n+1}}+\\frac{n^2}{\\gamma^{n+2}}\n-\\frac{(n+1)\\bigl[n(5n-2)M^2+n(n+2)\\bigr]}{6M^2\\gamma^{n+3}}\n+O(\\gamma^{-n-4}).\n$$\n\n余项界的常数和起始阈值可以依赖于 $M$ 和 $n$。",
+      "title": "Novaes 关于强吸收下时延矩阵谱矩的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-034744-1E4F-NovaesStrongAbsorptionSpectralMoments",
+  "review_scope": {
+    "boundary_cases": "The result covers M=1 and n=1. The rate starts at γ₀>0. Lebesgue-null support endpoints from Grabsch may be included in the density.",
+    "correspondence": {
+      "conclusion": "Four terms at powers γ⁻ⁿ through γ⁻ⁿ⁻³ and an eventual absolute error bounded by C/γ^(n+4).",
+      "correspondence": "The fixed manuscript, publication input and formal target agree on the support and density, spectral observable, quantifiers, coefficients and remainder.",
+      "definitions": "The absorbing time-delay matrix and γ are given by Novaes Eqs. (2)–(3). Grabsch Eqs. (3)–(4) give the inverse-rate law, which is normalized in shifted coordinates. Taking the trace of the matrix power gives the sum of powers of the proper delay times.",
+      "hypotheses": "The channel count and moment order are fixed positive integers. The model has ideal coupling, uniform absorption and β=2, with time in dwell-time units.",
+      "reviewer": "site-review-OdODZqwkh1pBLQYH-CqqWPE141tsJjW6i1sIGKXEqjA",
+      "scope": "This is Eq. (54) in the stated finite-channel random-matrix law. Equations (55) and (58) concern other observables and have separate entries.",
+      "source_statement": "Marcel Novaes, arXiv:2305.18235v1, §5, printed and PDF p. 7, Eq. (54), asks for the normalized spectral moment expansion for every positive integer order."
+    },
+    "dependencies": "Novaes arXiv v1 supplies Eq. (54) and the source units. Grabsch arXiv v2 supplies the law for the expectation. The frozen Lean target imports only Mathlib.",
+    "domains": "M and n are positive natural numbers. The rate, its threshold, the bound constant and both coordinate families are real.",
+    "nonvacuity": "For every M≥1 and positive rate the unnormalized measure has positive finite mass and the spectral observable is bounded by γ⁻ⁿ on its support.",
+    "preparer": "site-publication-aa63870b1e041c1818371dbe35c0d9344226401f",
+    "reviewer": "site-review-OdODZqwkh1pBLQYH-CqqWPE141tsJjW6i1sIGKXEqjA",
+    "source_sha256": "ceed97d6801f8b0a3d2f73be785f232e4f2a3b94e585fe9031172c69891d93a5",
+    "target_digest": "22b3e64c7bc2439506260677fdb9aae3d6a04527c550121935623f97f2b0fcc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel Novaes"
+    ],
+    "locator": "arXiv:2305.18235v1, §5, Eq. (54), printed and PDF p. 7.",
+    "path": "README.md",
+    "prior_credit": "Marcel Novaes gives the second spectral moment in Eq. (52) and conjectures the general expansion in Eq. (54). Grabsch supplies the finite-channel eigenvalue law used here. The first component of TrureTuring’s StrongAbsorptionMoments.result proves every displayed coefficient and the remainder bound for the specified law, for all positive integers M and n.",
+    "revision": "aa63870b1e041c1818371dbe35c0d9344226401f",
+    "sha256": "ceed97d6801f8b0a3d2f73be785f232e4f2a3b94e585fe9031172c69891d93a5"
+  },
+  "source_digest": "ceed97d6801f8b0a3d2f73be785f232e4f2a3b94e585fe9031172c69891d93a5",
+  "sources": {
+    "README.md": {
+      "sha256": "ceed97d6801f8b0a3d2f73be785f232e4f2a3b94e585fe9031172c69891d93a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Constructions.Pi\nimport Mathlib.MeasureTheory.Measure.WithDensity\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Basic\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.Analysis.SpecialFunctions.Exp\n\nopen MeasureTheory\nopen scoped BigOperators\n\n/-- The unnormalized finite-channel density in shifted inverse-delay coordinates.\nThe sample contains the shifted inverse delay rates and their auxiliary variables. -/\nnoncomputable def novaesSpectralWeight (M : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ :=\n  if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ γ) then\n    Real.exp (-(M : ℝ) * (∑ i, p.1 i + ∑ j, p.2 j)) *\n      (∏ i, ∏ j, if i < j then (p.1 i - p.1 j) ^ 2 * (p.2 i - p.2 j) ^ 2 else 1) *\n      ∏ i, ∏ j, (γ + p.1 i - p.2 j)\n  else 0\n\n/-- The normalized joint law of the shifted inverse rates and auxiliary variables. -/\nnoncomputable def novaesSpectralLaw (M : ℕ) (γ : ℝ) :\n    Measure ((Fin M → ℝ) × (Fin M → ℝ)) :=\n  let μ := volume.withDensity (fun p => ENNReal.ofReal (novaesSpectralWeight M γ p))\n  (μ Set.univ)⁻¹ • μ\n\n/-- The normalized trace of the nth matrix power as a sum over proper delay times. -/\nnoncomputable def novaesNormalizedTracePower (M n : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ :=\n  (M : ℝ)⁻¹ * ∑ i, (1 / (γ + p.1 i)) ^ n\n\n/-- Novaes, arXiv:2305.18235v1, Eq. (54), in the finite-channel unitary model. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 1 ≤ M → ∀ n : ℕ, 1 ≤ n →\n    ∃ C γ₀ : ℝ, 0 < γ₀ ∧ ∀ γ : ℝ, γ₀ ≤ γ →\n      |(∫ p, novaesNormalizedTracePower M n γ p ∂(novaesSpectralLaw M γ)) -\n        (1 / γ ^ n - n / γ ^ (n + 1) + (n : ℝ) ^ 2 / γ ^ (n + 2) -\n          (n + 1) * (n * (5 * n - 2) * (M : ℝ) ^ 2 + n * (n + 2)) /\n            (6 * (M : ℝ) ^ 2 * γ ^ (n + 3)))| ≤ C / γ ^ (n + 4)\n",
+    "state": "preparing",
+    "target_digest": "22b3e64c7bc2439506260677fdb9aae3d6a04527c550121935623f97f2b0fcc8"
+  },
+  "target_id": "proposition"
+}
